@@ -1,0 +1,15 @@
+chmod +x scripts/init-cluster.sh
+
+#Check cluster status
+redis-cli -a 'S3cureRedis!2025' -p 7001 cluster info
+
+redis-cli -a 'S3cureRedis!2025' -p 7001 cluster nodes
+
+#Failover scenario
+redis-cli -a 'S3cureRedis!2025' -c -p 7001 set user:1 "burak"
+
+redis-cli -a 'S3cureRedis!2025' -c -p 7001 set order:42 "paid"
+
+redis-cli -a 'S3cureRedis!2025' -c -p 7001 cluster keyslot user:1
+
+redis-cli -a 'S3cureRedis!2025' -p 7001 cluster nodes | grep 7003
